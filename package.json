@@ -3,10 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "cmd /c start.bat",
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite frontend",
+    "build": "vite build frontend",
     "preview": "vite preview"
   },
   "dependencies": {

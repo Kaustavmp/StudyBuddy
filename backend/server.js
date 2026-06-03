@@ -1,6 +1,7 @@
 import http from "node:http";
 import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 loadEnv();
 
@@ -48,7 +49,7 @@ const RESPONSE_LENGTHS = {
   detailed: 1300,
 };
 
-const server = http.createServer(async (req, res) => {
+export async function handleRequest(req, res) {
   setCorsHeaders(res);
 
   if (req.method === "OPTIONS") {
@@ -94,17 +95,24 @@ const server = http.createServer(async (req, res) => {
   }
 
   sendJson(res, 404, { error: "Route not found." });
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`StudyBuddy API running -> http://localhost:${PORT}`);
-  console.log(`Health check: http://localhost:${PORT}/api/health`);
-  console.log(
-    hasUsableGeminiKey()
-      ? `Gemini enabled -> ${GEMINI_MODEL}`
-      : "GEMINI_API_KEY is not set, using local demo tutor replies."
-  );
-});
+if (isDirectRun()) {
+  const server = http.createServer(handleRequest);
+  server.listen(PORT, () => {
+    console.log(`StudyBuddy API running -> http://localhost:${PORT}`);
+    console.log(`Health check: http://localhost:${PORT}/api/health`);
+    console.log(
+      hasUsableGeminiKey()
+        ? `Gemini enabled -> ${GEMINI_MODEL}`
+        : "GEMINI_API_KEY is not set, using local demo tutor replies."
+    );
+  });
+}
+
+function isDirectRun() {
+  return Boolean(process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]));
+}
 
 function validateChatRequest(body) {
   const { prompt, history, mode, difficulty, responseLength } = body || {};
