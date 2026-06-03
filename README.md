@@ -1,59 +1,74 @@
-# StudyBuddy — Frontend
+# StudyBuddy — AI Study Assistant Frontend
 
-React + Vite + Tailwind CSS chat interface for the AI Study Assistant.
+StudyBuddy is the frontend chat experience for a learning companion app. It uses React, Vite, and Tailwind CSS to provide a polished study assistant interface that connects to an AI backend for answering questions, explaining concepts, and supporting study sessions.
+
+## What this project does
+
+- Displays a modern chat UI for interacting with an AI tutor.
+- Supports multiple chat sessions so learners can keep topics organized.
+- Sends each conversation history to the backend for context-aware AI responses.
+- Renders AI responses with markdown-friendly styling for code, lists, and academic content.
+
+## Core idea
+
+StudyBuddy is designed to make study work feel like a conversation with a knowledgeable guide. Instead of a plain chatbot, it emphasizes:
+
+- an academic look and feel,
+- thread-based sessions for different study topics,
+- fast, responsive UI for quick question-and-answer flows,
+- and a lightweight frontend that delegates AI logic to the backend.
+
+## Features
+
+- Chat session list with collapsible navigation
+- Smooth typing indicator and message scrolling
+- Markdown-ready answer bubbles
+- Prompt suggestions and welcome screen for new sessions
+- Auto-resizing input with Enter-to-send and Shift+Enter newline support
 
 ## Prerequisites
+
 - Node.js 18+
 - The backend server running on `http://localhost:5000`
 
-## Setup
+## Local setup
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Start dev server
 npm run dev
 ```
 
-App will be live at: **http://localhost:5173**
+Open the app at: **http://localhost:5173**
 
-> The Vite dev proxy forwards all `/api/*` requests to `http://localhost:5000`
-> automatically — no CORS config needed in development.
+> The Vite dev server proxies `/api/*` requests to `http://localhost:5000`, so frontend and backend can work together without CORS configuration.
 
-## Build for production
+## Production build
 
 ```bash
-npm run build     # outputs to /dist
-npm run preview   # preview the production build locally
+npm run build
+npm run preview
 ```
 
-## Folder structure
+## Project structure
 
 ```
-src/
-├── components/
-│   ├── Sidebar.jsx        # Collapsible session list (mobile-responsive)
-│   ├── ChatHeader.jsx     # Top bar with session title + status
-│   ├── ChatWindow.jsx     # Scrollable message area + error toast
-│   ├── MessageBubble.jsx  # Individual message with markdown support
-│   ├── TypingIndicator.jsx# Animated "AI is thinking" dots
-│   ├── ChatInput.jsx      # Auto-resizing textarea + send button
-│   └── WelcomeScreen.jsx  # Prompt suggestion grid for empty chats
-├── hooks/
-│   └── useChat.js         # All chat state, session management, API calls
-├── services/
-│   └── chatService.js     # Axios wrapper for POST /api/chat
-├── App.jsx                # Root layout — wires all components
-├── main.jsx               # React DOM entry point
-└── index.css              # Tailwind directives + custom prose styles
+frontend/
+├── App.jsx             # Root layout that assembles the interface
+├── main.jsx            # React entry point
+├── index.css           # Tailwind setup and custom styles
+├── chatService.js      # API client for the backend chat endpoint
+├── useChat.js          # Chat state, sessions, and message handling
+├── Sidebar.jsx         # Session navigation panel
+├── ChatHeader.jsx      # Title bar and chat controls
+├── ChatWindow.jsx      # Scrollable message feed
+├── MessageBubble.jsx   # Message rendering with markdown styling
+├── TypingIndicator.jsx # Animated typing indicator
+├── ChatInput.jsx       # Input field and send controls
+└── WelcomeScreen.jsx   # Empty state with starter prompts
 ```
 
-## Key design choices
+## Notes
 
-- **Dark academic aesthetic** — deep navy/ink backgrounds, amber "desk lamp" accent
-- **Playfair Display** display font for headings, **DM Sans** for body text
-- **Stateless backend** — full conversation history sent with each request
-- **Session management** — multiple chat sessions, auto-titled from first message
-- **Prose-study CSS class** — custom markdown rendering inside AI bubbles
-- Shift+Enter for newline, Enter to send
+- Keep the backend running locally to get live AI responses.
+- This repo focuses on the frontend interface; the backend handles AI requests, session processing, and response generation.
+- Make sure `node_modules/` is excluded from Git and dependencies are installed locally.
